@@ -1,0 +1,53 @@
+[package]
+name = "litetube"
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.77"
+description = "LiteTube: YouTube ligero, sin anuncios y 1080p H.264 en CPUs antiguas"
+license = "MIT"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = [
+  "rt-multi-thread",
+  "macros",
+  "net",
+  "fs",
+  "io-util",
+  "time",
+  "sync",
+  "process",
+] }
+axum = "0.8"
+reqwest = { version = "0.12", default-features = false, features = [
+  "stream",
+  "native-tls",
+  "json",
+] }
+futures-util = "0.3"
+bytes = "1"
+rust-embed = "8"
+mime_guess = "2"
+url = "2"
+percent-encoding = "2"
+base64 = "0.22"
+sha2 = "0.10"
+rand = "0.8"
+open = "5"
+rfd = { version = "0.15", default-features = false, features = ["common-controls-v6"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tokio-util = { version = "0.7", features = ["io"] }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 0
